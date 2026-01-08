@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портфолио | Анна Горынцева</title>
+    <style>
+        /* Базовые стили */
+        :root {
+            --primary-color: #000;
+            --secondary-color: #ff6b6b;
+            --accent-color: #4ecdc4;
+            --light-color: #f7f7f7;
+            --text-color: #333;
+            --font-main: 'Arial', sans-serif;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: var(--font-main);
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-color);
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Секция героя */
+        .hero {
+            padding: 60px 0;
+            text-align: center;
+            background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .tagline {
+            font-style: italic;
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        /* Секция "Обо мне" */
+        .about {
+            padding: 60px 0;
+            background-color: white;
+        }
+        
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+        
+        @media (min-width: 768px) {
+            .about-content {
+                flex-direction: row;
+            }
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-image {
+            flex: 1;
+            background-color: #eee;
+            min-height: 300px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #777;
+        }
+        
+        /* Секция навыков */
+        .skills {
+            padding: 60px 0;
+            background-color: var(--light-color);
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .skill-category {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .skill-category h3 {
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+        
+        .skill-list {
+            list-style-type: none;
+        }
+        
+        .skill-list li {
+            padding: 5px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        /* Секция опыта */
+        .experience {
+            padding: 60px 0;
+            background-color: white;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--accent-color);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            box-sizing: border-box;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: var(--light-color);
+            border-radius: 10px;
+            position: relative;
+        }
+        
+        /* Секция контактов */
+        .contact {
+            padding: 60px 0;
+            background-color: var(--light-color);
+            text-align: center;
+        }
+        
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: var(--font-main);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #ff5252;
+        }
+        
+        /* Подвал */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        .footer-info {
+            margin-top: 20px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        /* Анимации */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s, transform 0.5s;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Стили для переключателя темы */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <!-- Кнопка переключения темы -->
+    <button class="theme-toggle" id="themeToggle">🌙</button>
+    
+    <!-- Секция героя -->
+    <section class="hero">
+        <div class="container">
+            <h1>Горынцева Анна</h1>
+            <p>Графический дизайнер</p>
+            <p class="tagline">Сайт написан исключительно deepseek-ом, к этому дизайнерскому безобразию отношения не имею!</p>
+        </div>
+    </section>
+    
+    <!-- Секция "Обо мне" -->
+    <section class="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text fade-in">
+                    <h2>Обо мне</h2>
+                    <p>Меня зовут Аня, мне 22 года, и я учусь на 5 курсе СПбГУПТД.</p>
+                    <p>Кем я буду после защиты диплома? Да кто его знает. Мы тут и игры на питоне писали, и фильм собственный снимали, и 3д штуки моделировали для видеоигр, и фирменный стиль для компаний придумывали. Думаю, пойду в графические дизайнеры. </p>
+                    <p>Сейчас я обладаю 3-летним опытом работы в сфере рекламы и продвижения в Telegram, где владею сеткой каналов на ≈ 115 тысяч аудитории.</p>
+                </div>
+                <div class="about-image fade-in">
+                    <img src="ya.jpg" alt="это я" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Секция навыков -->
+    <section class="skills">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 40px;">Мои навыки</h2>
+            <div class="skills-grid">
+                <div class="skill-category fade-in">
+                    <h3>Программы</h3>
+                    <ul class="skill-list">
+                        <li>Adobe Photoshop</li>
+                        <li>Adobe Illustrator</li>
+                        <li>Adobe Premiere Pro</li>
+                        <li>Adobe After Effects</li>
+                        <li>Blender</li>
+                        <li>Figma</li>
+                        <li>Adobe InDesign</li>
+                        <li>Microsoft Access</li>
+                        <li>Microsoft Excel</li>
+                    </ul>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3>Умения</h3>
+                    <ul class="skill-list">
+                        <li>Создание сайтов</li>
+                        <li>Создание анимаций</li>
+                        <li>Создание 3D моделей</li>
+                        <li>Разработка фирменного стиля</li>
+                        <li>Создание айдентики</li>
+                        <li>Монтаж видео</li>
+                        <li>Продвижение в Telegram</li>
+                    </ul>
+                </div>
+                <div class="skill-category fade-in">
+                    <h3>Опыт работы</h3>
+                    <ul class="skill-list">
+                        <li>3 года в сфере рекламы</li>
+                        <li>Управление 3 Telegram-каналами</li>
+                        <li>Создание контента для социальных сетей</li>
+                        <li>Разработка визуального контента</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Секция опыта -->
+    <section class="experience">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 40px;">Мой опыт</h2>
+            <div class="timeline">
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <h3>Начало пути</h3>
+                        <p>Закончила школу с золотой медалью 0.о</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <h3>Образование</h3>
+                        <p>Поступление в СПбГУПТД, углубленное изучение дизайна и медиатехнологий.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <h3>Практика</h3>
+                        <p>Работа в сфере рекламы, управление Telegram-каналами, развитие навыков продвижения.</p>
+                    </div>
+                </div>
+                <div class="timeline-item fade-in">
+                    <div class="timeline-content">
+                        <h3>Настоящее время</h3>
+                        <p>Совершенствование навыков, работа над проектами, поиск новых вызовов в области дизайна и медиа.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Секция контактов -->
+    <section class="contact">
+        <div class="container">
+            <h2>Свяжитесь со мной</h2>
+            <p>Готовы к сотрудничеству? Напишите мне!</p>
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <input type="text" placeholder="Ваше имя" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" placeholder="Ваш email" required>
+                </div>
+                <div class="form-group">
+                    <textarea placeholder="Ваше сообщение" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn">Отправить</button>
+            </form>
+        </div>
+    </section>
+    
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <p>© 2023 Анна Горынцева. Все права защищены.</p>
+            <div class="footer-info">
+                <p>Сайт создан с использованием DeepSeek - время создания: 35 минут</p>
+                <p>Реализованный функционал на JavaScript: плавное появление элементов, переключение темы, валидация формы</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Функция для плавного появления элементов при скролле
+        function handleScrollAnimation() {
+            const elements = document.querySelectorAll('.fade-in');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+        
+        // Инициализация анимации при загрузке и скролле
+        window.addEventListener('load', handleScrollAnimation);
+        window.addEventListener('scroll', handleScrollAnimation);
+        
+        // Функция для переключения темы
+        document.getElementById('themeToggle').addEventListener('click', function() {
+            document.body.classList.toggle('dark-theme');
+            this.textContent = document.body.classList.contains('dark-theme') ? '☀️' : '🌙';
+        });
+        
+        // Добавление стилей для темной темы
+        const style = document.createElement('style');
+        style.textContent = `
+            .dark-theme {
+                --primary-color: #1a1a1a;
+                --secondary-color: #ff8a80;
+                --accent-color: #80deea;
+                --light-color: #2d2d2d;
+                --text-color: #e0e0e0;
+                background-color: #121212;
+                color: #e0e0e0;
+            }
+            
+            .dark-theme .skill-category,
+            .dark-theme .timeline-content,
+            .dark-theme .about-image,
+            .dark-theme input,
+            .dark-theme textarea {
+                background-color: #2d2d2d;
+                color: #e0e0e0;
+                border-color: #444;
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Валидация формы
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const inputs = this.querySelectorAll('input, textarea');
+            let isValid = true;
+            
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    isValid = false;
+                    input.style.borderColor = 'red';
+                } else {
+                    input.style.borderColor = '';
+                }
+            });
+            
+            if (isValid) {
+                alert('Сообщение отправлено! Спасибо за ваше обращение.');
+                this.reset();
+            } else {
+                alert('Пожалуйста, заполните все поля формы.');
+            }
+        });
+    </script>
+</body>
+</html>
